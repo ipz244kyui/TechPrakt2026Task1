@@ -25,15 +25,23 @@ function addTask() {
 
     const li = document.createElement('li')
     li.textContent = taskText
-    taskList.appendChild(li)
 
+    li.onclick = function() {
+        if (this.style.textDecoration === 'line-through') {
+            this.style.textDecoration = 'none'
+        } else {
+            this.style.textDecoration = 'line-through'
+        }
+    }
+
+    taskList.appendChild(li)
     taskInput.value = ''
     taskInput.focus()
 }
 
-addTaskBtn.addEventListener('click', addTask)
-taskInput.addEventListener('keypress', (e) => {
+addTaskBtn.onclick = addTask
+taskInput.onkeypress = function(e) {
     if (e.key === 'Enter') {
         addTask()
     }
-})
+}
